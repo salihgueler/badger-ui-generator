@@ -1,0 +1,173 @@
+{
+  "title": "Choose the Badger UI Generator visual world",
+  "question": "The roll assigned Letterpress Galley. Keep it, take the prepress alternative, adopt a challenger, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Letterpress Galley",
+      "kicker": "THE ROLL",
+      "lineage": "compositors’ galleys, composing sticks, proof pulls, and registration marks",
+      "thesis": "The screen is composed as one exact proof while controls and checks sit in disciplined metal-rule channels around it.",
+      "palette": ["#f5f5f1", "#111111", "#d5d5cf", "#1f765c", "#a84f24"],
+      "materials": ["proof paper", "cast-metal rules", "registration marks"],
+      "viewport": "Mode slugs span the top, a narrow composing stick holds controls, the enlarged badge proof dominates the center, and a numbered status galley stays fixed at right.",
+      "risk": "It can become nostalgic if the print references turn decorative instead of structuring the workflow.",
+      "raised": [
+        {"from": "Phosphor Terminal", "raise": "Every operation state prints as a terse, timestamped line as well as a visible badge."},
+        {"from": "ASCII Live Scene", "raise": "The proof and all measurements preserve strict integer-cell discipline without imitating terminal graphics."},
+        {"from": "Iridescent Cloud Edge", "raise": "Semantic color is confined to a thin status edge while the work surface stays achromatic."},
+        {"from": "Cloud Quarry", "raise": "Large functional regions are separated by decisive voids rather than nested generic cards."},
+        {"from": "Monochrome Product Proof", "raise": "Every consequential action sits beside the check that proves it is safe."},
+        {"from": "Calendar Pad", "raise": "Deployment progress reads as a finite vertical stack of completed and remaining stages."}
+      ],
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "mode slugs", "x": 0, "y": 0, "w": 12, "h": 1},
+          {"label": "composing stick", "x": 0, "y": 1, "w": 3, "h": 9},
+          {"label": "exact badge proof", "x": 3, "y": 1, "w": 6, "h": 6, "accent": true},
+          {"label": "proof actions", "x": 3, "y": 7, "w": 6, "h": 3},
+          {"label": "status galley", "x": 9, "y": 1, "w": 3, "h": 9}
+        ]
+      }
+    },
+    {
+      "id": "model-pick",
+      "label": "Prepress Proofing Bench",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "print-shop preflight stations, densitometer strips, and press proofs",
+      "thesis": "The canonical frame is treated as a production proof, with each editor adjustment paired directly to a measurable preflight result.",
+      "palette": ["#ffffff", "#141414", "#e6e6e3", "#16715a", "#b44d2a"],
+      "materials": ["bright proof stock", "hairline crop marks", "preflight checklist"],
+      "viewport": "A huge white proof surface owns the middle, source controls form a compact left rail, and the right preflight column explains exactly why export or deployment is ready.",
+      "risk": "This is the clearest and most familiar professional-tool direction, so it risks feeling less singular than the assigned galley.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "source tools", "x": 0, "y": 0, "w": 2, "h": 10},
+          {"label": "canonical proof", "x": 2, "y": 0, "w": 7, "h": 7, "accent": true},
+          {"label": "mode adjustments", "x": 2, "y": 7, "w": 7, "h": 3},
+          {"label": "preflight", "x": 9, "y": 0, "w": 3, "h": 10}
+        ]
+      }
+    },
+    {
+      "id": "challenger-terminal",
+      "label": "Phosphor Device Console",
+      "verdict": "competitive",
+      "lineage": "green-phosphor terminals and machine-room consoles",
+      "thesis": "Connection and deployment become a keyboard-legible machine dialogue while the badge proof remains a separate high-contrast instrument display.",
+      "palette": ["#08100d", "#a8ffbf", "#3c7050", "#f2f6f3"],
+      "materials": ["dark instrument glass", "phosphor trace", "printed operation log"],
+      "viewport": "The exact proof occupies the upper-right instrument bay, editing controls run down the left, and the live raw-REPL operation transcript fills the lower-right.",
+      "case": "Technical owners identify strongly with the machine dialogue, but the terminal world risks violating the requirement that the web interface not imitate low-resolution badge graphics.",
+      "risk": "It can read as retro theatre and make everyday design work feel like firmware debugging.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-phosphor-terminal-midnight-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-phosphor-terminal-midnight.webp",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "editor commands", "x": 0, "y": 0, "w": 4, "h": 10},
+          {"label": "pixel instrument", "x": 4, "y": 0, "w": 8, "h": 6, "accent": true},
+          {"label": "device transcript", "x": 4, "y": 6, "w": 8, "h": 4}
+        ]
+      }
+    },
+    {
+      "id": "challenger-ascii",
+      "label": "ASCII Live Scene",
+      "verdict": "declined",
+      "lineage": "character-cell live rendering",
+      "thesis": "Every state and preview would inhabit one strict glyph grid.",
+      "palette": ["#07100b", "#b8ffbd", "#5aa56b"],
+      "materials": ["character cells", "density ramps"],
+      "viewport": "A full-window character grid would merge editor and output into one surface.",
+      "case": "It has rigorous pixel logic but directly conflicts with the requirement not to imitate the badge’s low-resolution visual style.",
+      "risk": "The interface would obscure familiar form controls and exact output pixels.",
+      "kept": "Strict integer-cell discipline for every preview and measurement.",
+      "hero": "https://impeccable.style/worlds/cards/medium-native-ascii-live-scene-render-hero.webp"
+    },
+    {
+      "id": "challenger-cloud-edge",
+      "label": "Iridescent Cloud Edge",
+      "verdict": "declined",
+      "lineage": "thin diffraction bands at a cloud edge",
+      "thesis": "An achromatic workspace would carry a narrow semantic spectrum only at changing status boundaries.",
+      "palette": ["#f7f7f4", "#34403d", "#79bfa8", "#bb7793", "#8175b2"],
+      "materials": ["white field", "hairline spectral edge"],
+      "viewport": "Large quiet fields would be edged by a changing readiness band.",
+      "case": "The restraint is useful, but the atmospheric metaphor does not identify with technical badge-making and adds unnecessary color roles.",
+      "risk": "It could make hard safety states feel decorative or ambiguous.",
+      "kept": "Confine semantic color to a thin status edge while preserving an achromatic work surface.",
+      "hero": "https://impeccable.style/worlds/cards/clouds-storms-auroras-iridescent-cloud-edge-hero.webp"
+    },
+    {
+      "id": "challenger-quarry",
+      "label": "Cloud Quarry",
+      "verdict": "declined",
+      "lineage": "cut blocks and deep voids in an impossible quarry",
+      "thesis": "Tools, proof, and deployment would become large constructive blocks separated by deep cuts.",
+      "palette": ["#f4f5f3", "#2b3438", "#3e86a8", "#9fa5a7"],
+      "materials": ["cut mass", "deep sectional voids", "silver rule"],
+      "viewport": "The editor would read as three large functional strata with dramatic gaps.",
+      "case": "The block topology is strong, but its surreal construction metaphor competes with a safety-critical utility workflow.",
+      "risk": "It can turn controls into scenery and waste desktop density.",
+      "kept": "Separate major functional regions with decisive voids instead of nested cards.",
+      "hero": "https://impeccable.style/worlds/cards/dream-surreal-impossible-worlds-cloud-quarry-hero.webp"
+    },
+    {
+      "id": "challenger-marketing",
+      "label": "Monochrome Product Proof",
+      "verdict": "declined",
+      "lineage": "neutral-scale software marketing with claim-and-proof pairs",
+      "thesis": "Every action would be paired with the exact visual or readiness evidence that proves it safe.",
+      "palette": ["#fbfbfb", "#111111", "#e7e7e7", "#286dd6"],
+      "materials": ["neutral grid", "framed proof", "hairline control"],
+      "viewport": "Alternating action-and-proof pairs would descend through the workspace.",
+      "case": "The proof discipline translates, but a marketing-page topology does not support a persistent editor, status card, and connected-device workflow.",
+      "risk": "It would look polished while behaving like a landing page rather than a tool.",
+      "kept": "Place every consequential action beside the check that proves it is safe.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-monochrome-product-marketing-hero.webp"
+    },
+    {
+      "id": "challenger-calendar",
+      "label": "Tear-off Operation Pad",
+      "verdict": "declined",
+      "lineage": "printing-house advertising calendars and tear-off date pads",
+      "thesis": "Deployment stages would read as a finite stack of slips removed as each operation completes.",
+      "palette": ["#f2eee4", "#181714", "#9a7a35", "#a63f34"],
+      "materials": ["stacked paper", "printed ring", "gold rule"],
+      "viewport": "The editor would sit above a stacked progress pad that thins during deployment.",
+      "case": "The staged progression is legible, but the calendar identity is unrelated to badge creation and conflicts with the clean monochrome brief.",
+      "risk": "The metaphor becomes decorative after the first use.",
+      "kept": "Render deployment as a finite vertical stack of completed and remaining stages.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-calendar-pinup-pad-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A conventional desktop editor with a left tool rail, central canvas, and right inspector, executed cleanly and accessibly.",
+    "palette": ["#ffffff", "#171717", "#e5e7eb", "#2563eb"],
+    "materials": ["flat panels", "subtle borders", "standard controls"],
+    "viewport": "A familiar three-column application shell with the badge preview centered above a bottom action bar.",
+    "risk": "Immediately understandable but visually interchangeable with generic browser design tools.",
+    "wireframe": {
+      "cols": 12,
+      "rows": 10,
+      "regions": [
+        {"label": "header tabs", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "tool rail", "x": 0, "y": 1, "w": 3, "h": 9},
+        {"label": "canvas", "x": 3, "y": 1, "w": 6, "h": 7, "accent": true},
+        {"label": "action bar", "x": 3, "y": 8, "w": 6, "h": 2},
+        {"label": "inspector", "x": 9, "y": 1, "w": 3, "h": 9}
+      ]
+    }
+  },
+  "steer": true
+}

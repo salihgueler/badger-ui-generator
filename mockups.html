@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badger UI Generator — visual directions</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M8 7h10c5 0 8 3 8 8s-3 10-9 10H8z' fill='white'/%3E%3Ccircle cx='18' cy='13' r='2' fill='%23111'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #d8d8d4;
+      color: #111;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 1024px; background: #d8d8d4; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #2a69d8; outline-offset: 2px; }
+    ::selection { background: #111; color: #fff; }
+    .chooser {
+      min-height: 118px;
+      display: grid;
+      grid-template-columns: minmax(250px, 1fr) minmax(680px, 2.5fr);
+      gap: 28px;
+      align-items: center;
+      padding: 18px 28px;
+      background: #f7f7f4;
+      border-bottom: 1px solid #a8a8a3;
+    }
+    .chooser h1 { margin: 0 0 5px; font-size: 23px; letter-spacing: -0.03em; }
+    .chooser p { margin: 0; max-width: 50ch; color: #555; font-size: 13px; line-height: 1.45; }
+    .choice-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .choice-tab {
+      min-height: 78px;
+      padding: 12px 14px;
+      text-align: left;
+      color: #262626;
+      background: #fff;
+      border: 1px solid #b8b8b2;
+      border-radius: 4px;
+    }
+    .choice-tab strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .choice-tab span { display: block; color: #666; font-size: 11px; line-height: 1.35; }
+    .choice-tab[aria-selected="true"] { border-color: #111; box-shadow: inset 0 -4px 0 #111; }
+    .mockup-shell { padding: 22px; }
+    .mockup {
+      display: none;
+      width: min(1420px, calc(100vw - 44px));
+      height: calc(100vh - 162px);
+      min-height: 690px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #8f8f89;
+      box-shadow: 0 14px 40px rgb(0 0 0 / 0.14);
+    }
+    .mockup.active { display: grid; }
+    .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .preview-frame {
+      width: 592px;
+      height: 256px;
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1px solid currentColor;
+      box-shadow: 0 0 0 7px #fff, 0 0 0 8px currentColor;
+      image-rendering: pixelated;
+    }
+    .badge-svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+    .status-dot { width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+    .status-dot.good { background: #247659; border-color: #247659; }
+    .status-dot.wait { background: transparent; }
+    .status-dot.warn { background: #b75a22; border-color: #b75a22; }
+    .status-row { display: flex; gap: 9px; align-items: flex-start; }
+    .status-row strong { display: block; font-size: 12px; }
+    .status-row small { display: block; margin-top: 2px; color: inherit; opacity: .66; font-size: 10px; line-height: 1.35; }
+    .control-group label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; }
+    .field { width: 100%; min-height: 36px; padding: 8px 10px; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 2px; }
+    .segmented { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid currentColor; }
+    .segmented button { padding: 8px; color: inherit; background: transparent; border: 0; border-right: 1px solid currentColor; }
+    .segmented button:last-child { border-right: 0; }
+    .segmented button.active { color: #fff; background: #111; }
+    .primary, .secondary { min-height: 40px; padding: 9px 15px; border-radius: 2px; font-weight: 700; }
+    .primary { color: #fff; background: #111; border: 1px solid #111; }
+    .secondary { color: inherit; background: transparent; border: 1px solid currentColor; }
+
+    /* Direction A — Letterpress Galley */
+    #letterpress {
+      grid-template-columns: 250px minmax(640px, 1fr) 280px;
+      grid-template-rows: 70px 1fr;
+      color: #171713;
+      background: #f1f0e9;
+    }
+    .lp-header {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 250px 1fr auto;
+      align-items: stretch;
+      border-bottom: 3px double #171713;
+    }
+    .lp-brand { display: flex; align-items: center; padding: 0 20px; border-right: 1px solid #171713; }
+    .lp-brand-mark { width: 30px; height: 30px; margin-right: 10px; border: 2px solid #171713; display: grid; place-items: center; font-weight: 900; }
+    .lp-brand strong { font-size: 15px; letter-spacing: -.02em; }
+    .lp-modes { display: flex; align-items: end; padding-left: 22px; gap: 3px; }
+    .lp-mode { height: 44px; padding: 0 20px; color: #171713; background: transparent; border: 1px solid transparent; border-bottom: 0; font-size: 12px; font-weight: 750; }
+    .lp-mode.active { background: #fff; border-color: #171713; transform: translateY(3px); }
+    .lp-local { align-self: center; margin-right: 18px; padding: 7px 10px; border: 1px solid #7f7e76; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+    .lp-controls { padding: 20px; border-right: 1px solid #171713; background: #e5e3da; }
+    .lp-controls h2 { margin: 0 0 4px; font-size: 17px; letter-spacing: -.03em; }
+    .lp-controls > p { margin: 0 0 20px; color: #5d5b54; font-size: 11px; line-height: 1.45; }
+    .lp-controls .control-group { margin-top: 17px; }
+    .lp-tool-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .lp-tool { min-height: 54px; display: flex; gap: 8px; align-items: center; padding: 9px; color: #171713; background: #f1f0e9; border: 1px solid #171713; font-size: 11px; font-weight: 700; }
+    .lp-tool.active { color: #fff; background: #171713; }
+    .lp-history { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 20px; }
+    .lp-canvas { min-width: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 20px 28px; background-image: linear-gradient(rgb(23 23 19 / .055) 1px, transparent 1px), linear-gradient(90deg, rgb(23 23 19 / .055) 1px, transparent 1px); background-size: 24px 24px; }
+    .lp-proof-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 16px; }
+    .lp-proof-head h2 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
+    .lp-measure { font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .lp-stage { display: grid; place-items: center; }
+    .lp-preview-wrap { position: relative; padding: 22px; }
+    .lp-preview-wrap::before, .lp-preview-wrap::after { content: ""; position: absolute; width: 18px; height: 18px; border-color: #171713; }
+    .lp-preview-wrap::before { inset: 0 auto auto 0; border-left: 1px solid; border-top: 1px solid; }
+    .lp-preview-wrap::after { inset: auto 0 0 auto; border-right: 1px solid; border-bottom: 1px solid; }
+    .lp-actions { display: flex; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid #8d8b82; }
+    .lp-actions .button-row { display: flex; gap: 8px; }
+    .lp-actions p { margin: 0; max-width: 33ch; color: #58574f; font-size: 10px; line-height: 1.4; }
+    .lp-status { display: grid; grid-template-rows: auto 1fr auto; background: #fff; border-left: 1px solid #171713; }
+    .lp-status-head { padding: 19px 18px 14px; border-bottom: 1px solid #171713; }
+    .lp-status-head h2 { margin: 0 0 4px; font-size: 15px; }
+    .lp-status-head p { margin: 0; color: #626159; font-size: 10px; }
+    .lp-checks { padding: 6px 18px; }
+    .lp-check { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 14px 0; border-bottom: 1px solid #cbc9c0; }
+    .lp-check .num { font: 10px ui-monospace, monospace; color: #66645b; }
+    .lp-ready { padding: 16px 18px; border-top: 4px solid #247659; background: #eef7f2; }
+    .lp-ready strong { display: block; font-size: 13px; }
+    .lp-ready span { display: block; margin-top: 4px; color: #39594d; font-size: 10px; line-height: 1.4; }
+
+    /* Direction B — Prepress */
+    #prepress {
+      grid-template-columns: 78px minmax(620px, 1fr) 318px;
+      grid-template-rows: 64px 1fr;
+      background: #f6f7f7;
+      color: #17191a;
+    }
+    .pp-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; background: #fff; border-bottom: 1px solid #c8ccce; }
+    .pp-header h1 { margin: 0; font-size: 17px; letter-spacing: -.035em; }
+    .pp-header-meta { display: flex; gap: 14px; align-items: center; color: #636a6d; font-size: 11px; }
+    .pp-header-meta .safe { padding: 6px 9px; color: #1f634f; background: #e9f4ef; border-radius: 999px; font-weight: 700; }
+    .pp-nav { display: flex; flex-direction: column; align-items: center; padding: 16px 10px; gap: 10px; background: #202325; color: #fff; }
+    .pp-nav button { width: 50px; min-height: 54px; display: grid; place-items: center; gap: 3px; padding: 5px; color: #cbd0d2; background: transparent; border: 1px solid transparent; border-radius: 5px; font-size: 9px; }
+    .pp-nav button.active { color: #17191a; background: #fff; }
+    .pp-work { min-width: 0; display: grid; grid-template-rows: minmax(330px, 1fr) 220px; }
+    .pp-proof { position: relative; display: grid; place-items: center; padding: 28px; background: #e5e8e9; }
+    .pp-proof::before { content: "CANONICAL OUTPUT · 200%"; position: absolute; top: 18px; left: 20px; color: #5f676a; font: 10px ui-monospace, monospace; letter-spacing: .04em; }
+    .pp-proof::after { content: "296 × 128 · 1-BIT"; position: absolute; right: 20px; bottom: 17px; color: #5f676a; font: 10px ui-monospace, monospace; }
+    .pp-preview-mat { padding: 28px; background: #fff; box-shadow: 0 16px 36px rgb(18 26 28 / .16); }
+    .pp-adjustments { display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff; border-top: 1px solid #c8ccce; }
+    .pp-panel { padding: 18px 20px; border-right: 1px solid #d5d8d9; }
+    .pp-panel:last-child { border-right: 0; }
+    .pp-panel h3 { margin: 0 0 13px; font-size: 12px; }
+    .pp-panel .control-group + .control-group { margin-top: 12px; }
+    .pp-slider { width: 100%; accent-color: #1f6b56; }
+    .pp-inspector { display: grid; grid-template-rows: auto 1fr auto; background: #fff; border-left: 1px solid #c8ccce; }
+    .pp-inspector-head { padding: 20px; border-bottom: 1px solid #d5d8d9; }
+    .pp-inspector-head h2 { margin: 0; font-size: 16px; }
+    .pp-inspector-head p { margin: 5px 0 0; color: #687074; font-size: 11px; }
+    .pp-list { padding: 4px 20px; }
+    .pp-list .status-row { padding: 13px 0; border-bottom: 1px solid #e1e3e4; }
+    .pp-footer { padding: 18px 20px; background: #f2f7f5; border-top: 1px solid #b9d5ca; }
+    .pp-footer .ready-line { display: flex; gap: 9px; margin-bottom: 14px; }
+    .pp-footer .ready-line strong { font-size: 13px; }
+    .pp-footer .ready-line span { display: block; margin-top: 3px; color: #557066; font-size: 10px; }
+    .pp-footer .primary { width: 100%; background: #17191a; }
+    .pp-footer .secondary { width: 100%; margin-top: 7px; }
+
+    /* Direction C — Phosphor */
+    #terminal {
+      grid-template-columns: 390px minmax(650px, 1fr);
+      grid-template-rows: 66px 1fr;
+      color: #f4f7f5;
+      background: #08100d;
+    }
+    .tm-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid #4a5952; background: #0b1611; }
+    .tm-brand { display: flex; align-items: center; gap: 12px; }
+    .tm-brand-mark { width: 14px; height: 14px; background: #4fe3a4; box-shadow: 0 0 12px rgb(79 227 164 / .45); }
+    .tm-brand strong { font: 700 15px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; }
+    .tm-header-state { font: 10px ui-monospace, monospace; color: #f0b36a; }
+    .tm-editor { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; border-right: 1px solid #4a5952; background: #0b1611; }
+    .tm-tabs { display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 1px solid #4a5952; }
+    .tm-tabs button { min-height: 48px; color: #a8b0ac; background: transparent; border: 0; border-right: 1px solid #4a5952; font: 10px ui-monospace, monospace; text-transform: uppercase; }
+    .tm-tabs button.active { color: #07100b; background: #f4f7f5; }
+    .tm-controls { overflow: auto; padding: 20px; }
+    .tm-controls h2 { margin: 0 0 5px; font: 700 15px ui-monospace, monospace; }
+    .tm-controls > p { margin: 0 0 22px; color: #a8b0ac; font: 10px/1.5 ui-monospace, monospace; }
+    .tm-controls .control-group { margin-top: 18px; }
+    .tm-controls .field { border-color: #4a5952; font-family: ui-monospace, monospace; }
+    .tm-controls .segmented { border-color: #4a5952; }
+    .tm-controls .segmented button { color: #f4f7f5; border-color: #4a5952; background: transparent; font: 10px ui-monospace, monospace; }
+    .tm-controls .segmented button.active { color: #07100b; background: #f4f7f5; }
+    .tm-editor-foot { padding: 14px 20px; border-top: 1px solid #4a5952; font: 10px ui-monospace, monospace; color: #a8b0ac; }
+    .tm-main { min-width: 0; display: grid; grid-template-rows: minmax(360px, 1fr) 255px; }
+    .tm-monitor { position: relative; display: grid; place-items: center; background: radial-gradient(circle at center, #15271d 0, #08100d 68%); overflow: hidden; }
+    .tm-monitor::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(255 255 255 / .035) 3px 4px); }
+    .tm-monitor-label { position: absolute; top: 16px; left: 18px; font: 10px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .tm-preview-bezel { padding: 24px 28px; color: #101612; background: #c7d0c9; border: 1px solid #f4f7f5; box-shadow: 0 0 34px rgb(170 247 189 / .16); }
+    .tm-preview-bezel .preview-frame { box-shadow: 0 0 0 7px #c7d0c9, 0 0 0 8px #101612; }
+    .tm-console { display: grid; grid-template-columns: 1.15fr .85fr; border-top: 1px solid #4a5952; background: #0a130f; }
+    .tm-log { padding: 16px 18px; border-right: 1px solid #4a5952; font: 10px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tm-log p { margin: 0; }
+    .tm-log .dim { color: #5b956a; }
+    .tm-log .cursor { display: inline-block; width: 7px; height: 12px; margin-left: 4px; vertical-align: -2px; background: #4fe3a4; animation: blink 1.2s steps(2, start) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .tm-log .cursor { animation: none; } }
+    .tm-status { padding: 16px 18px; }
+    .tm-status .status-dot.good { background: #4fe3a4; border-color: #4fe3a4; }
+    .tm-status h3 { margin: 0 0 12px; font: 700 11px ui-monospace, monospace; }
+    .tm-status .status-row { padding: 7px 0; }
+    .tm-status .primary { width: 100%; margin-top: 11px; color: #07100b; background: #f4f7f5; border-color: #f4f7f5; font: 700 10px ui-monospace, monospace; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <header class="chooser">
+    <div>
+      <h1>Badger UI Generator — visual directions</h1>
+      <p>Three complete desktop compositions. Compare hierarchy, density, interaction model, and how each treats the exact 296×128 proof.</p>
+    </div>
+    <div class="choice-tabs" role="tablist" aria-label="Visual direction">
+      <button class="choice-tab" role="tab" aria-selected="true" aria-controls="letterpress" data-target="letterpress">
+        <strong>A · Letterpress Galley</strong>
+        <span>Distinctive, tactile and structured. Recommended by the roll.</span>
+      </button>
+      <button class="choice-tab" role="tab" aria-selected="false" aria-controls="prepress" data-target="prepress">
+        <strong>B · Prepress Proofing Bench</strong>
+        <span>Clearest professional tool. Impeccable’s recommendation.</span>
+      </button>
+      <button class="choice-tab" role="tab" aria-selected="false" aria-controls="terminal" data-target="terminal">
+        <strong>C · Phosphor Device Console</strong>
+        <span>Most technical and dramatic; higher usability risk.</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="mockup-shell">
+    <section class="mockup active" id="letterpress" role="tabpanel" aria-label="Letterpress Galley mockup">
+      <header class="lp-header">
+        <div class="lp-brand"><span class="lp-brand-mark">B</span><strong>Badger UI Generator</strong></div>
+        <nav class="lp-modes" aria-label="Generation mode">
+          <button class="lp-mode">Paint</button><button class="lp-mode active">Image Template</button><button class="lp-mode">QR Template</button>
+        </nav>
+        <span class="lp-local">Local only · no data leaves</span>
+      </header>
+      <aside class="lp-controls">
+        <h2>Compose image badge</h2>
+        <p>Fit one image and three fixed lines into the canonical frame.</p>
+        <div class="lp-tool-row">
+          <button class="lp-tool active"><svg class="icon" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 3-3 4 4v4H4zM16 7h.01"/></svg>Photo</button>
+          <button class="lp-tool"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8v8H8z"/></svg>Crop</button>
+        </div>
+        <div class="control-group"><label for="lp-name">Name · required</label><input class="field" id="lp-name" value="Maya Chen" /></div>
+        <div class="control-group"><label for="lp-title">Title</label><input class="field" id="lp-title" value="Hardware maker" /></div>
+        <div class="control-group"><label for="lp-company">Company</label><input class="field" id="lp-company" value="Open Lab" /></div>
+        <div class="control-group"><label>Conversion</label><div class="segmented"><button class="active">Dithered</button><button>Threshold</button></div></div>
+        <div class="lp-history"><button class="secondary">Undo</button><button class="secondary" disabled>Redo</button></div>
+      </aside>
+      <section class="lp-canvas">
+        <div class="lp-proof-head"><h2>Canonical proof</h2><span class="lp-measure">296 × 128 PX · 1 BIT · SCALE 200%</span></div>
+        <div class="lp-stage"><div class="lp-preview-wrap"><div class="preview-frame" data-preview></div></div></div>
+        <div class="lp-actions">
+          <p>The proof is the payload. Export and device installation use these exact pixels.</p>
+          <div class="button-row"><button class="secondary">Download PNG</button><button class="primary">Connect badge</button></div>
+        </div>
+      </section>
+      <aside class="lp-status">
+        <div class="lp-status-head"><h2>Readiness galley</h2><p>All required checks stay visible.</p></div>
+        <div class="lp-checks">
+          <div class="lp-check"><span class="num">01</span><div class="status-row"><span class="status-dot good"></span><div><strong>Environment ready</strong><small>Chrome · Web Serial · localhost</small></div></div></div>
+          <div class="lp-check"><span class="num">02</span><div class="status-row"><span class="status-dot good"></span><div><strong>Design ready</strong><small>Text fits · canonical frame valid</small></div></div></div>
+          <div class="lp-check"><span class="num">03</span><div class="status-row"><span class="status-dot wait"></span><div><strong>Badge disconnected</strong><small>Connect an original Badger 2040</small></div></div></div>
+          <div class="lp-check"><span class="num">04</span><div class="status-row"><span class="status-dot wait"></span><div><strong>Backup pending</strong><small>Starts after device inspection</small></div></div></div>
+        </div>
+        <div class="lp-ready"><strong>Design ready — connect a badge to continue</strong><span>Editing and PNG download remain available while disconnected.</span></div>
+      </aside>
+    </section>
+
+    <section class="mockup" id="prepress" role="tabpanel" aria-label="Prepress Proofing Bench mockup">
+      <header class="pp-header"><h1>Badger UI Generator</h1><div class="pp-header-meta"><span>Draft saved locally</span><span class="safe">✓ Environment ready</span><span>296 × 128 · 1-bit</span></div></header>
+      <nav class="pp-nav" aria-label="Generation mode">
+        <button><svg class="icon" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Paint</button>
+        <button class="active"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 15l3-3 2 2 2-2 3 3"/></svg>Image</button>
+        <button><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM15 15h2v2h-2zM18 18h2v2h-2z"/></svg>QR</button>
+      </nav>
+      <section class="pp-work">
+        <div class="pp-proof"><div class="pp-preview-mat"><div class="preview-frame" data-preview></div></div></div>
+        <div class="pp-adjustments">
+          <div class="pp-panel"><h3>Identity</h3><div class="control-group"><label for="pp-name">Name</label><input id="pp-name" class="field" value="Maya Chen" /></div><div class="control-group"><label for="pp-title">Title</label><input id="pp-title" class="field" value="Hardware maker" /></div></div>
+          <div class="pp-panel"><h3>Image placement</h3><div class="control-group"><label>Zoom · 118%</label><input class="pp-slider" type="range" value="48" /></div><div class="control-group"><button class="secondary">Recenter image</button></div></div>
+          <div class="pp-panel"><h3>Monochrome conversion</h3><div class="segmented"><button class="active">Dithered</button><button>Threshold</button></div><div class="control-group"><label>Threshold · 52</label><input class="pp-slider" type="range" value="52" /></div></div>
+        </div>
+      </section>
+      <aside class="pp-inspector">
+        <div class="pp-inspector-head"><h2>Preflight</h2><p>Export and installation stay locked to the same canonical pixels.</p></div>
+        <div class="pp-list">
+          <div class="status-row"><span class="status-dot good"></span><div><strong>Environment</strong><small>Supported browser and secure local context</small></div></div>
+          <div class="status-row"><span class="status-dot good"></span><div><strong>Design</strong><small>Name present · image valid · text fits</small></div></div>
+          <div class="status-row"><span class="status-dot wait"></span><div><strong>Device</strong><small>No badge connected</small></div></div>
+          <div class="status-row"><span class="status-dot wait"></span><div><strong>Safety</strong><small>Backup check begins after inspection</small></div></div>
+        </div>
+        <div class="pp-footer"><div class="ready-line"><span class="status-dot good"></span><div><strong>Design ready</strong><span>Connect a badge to continue.</span></div></div><button class="primary">Connect badge</button><button class="secondary">Download PNG</button></div>
+      </aside>
+    </section>
+
+    <section class="mockup" id="terminal" role="tabpanel" aria-label="Phosphor Device Console mockup">
+      <header class="tm-header"><div class="tm-brand"><span class="tm-brand-mark"></span><strong>BADGER_UI_GENERATOR</strong></div><div class="tm-header-state">LOCAL SESSION · CONTENT NETWORK: OFF · SERIAL: DISCONNECTED</div></header>
+      <aside class="tm-editor">
+        <nav class="tm-tabs" aria-label="Generation mode"><button>Paint</button><button class="active">Image</button><button>QR</button></nav>
+        <div class="tm-controls"><h2>compose.image_template</h2><p>Fixed 128 px media plate + 168 px identity plate. Output resolves locally to one canonical frame.</p><div class="control-group"><label for="tm-name">NAME [REQUIRED]</label><input id="tm-name" class="field" value="Maya Chen" /></div><div class="control-group"><label for="tm-title">TITLE</label><input id="tm-title" class="field" value="Hardware maker" /></div><div class="control-group"><label for="tm-company">COMPANY</label><input id="tm-company" class="field" value="Open Lab" /></div><div class="control-group"><label>CONVERSION</label><div class="segmented"><button class="active">Dither</button><button>Threshold</button></div></div><div class="control-group"><label>THRESHOLD 052</label><input class="tm-range" type="range" value="52" /></div></div>
+        <div class="tm-editor-foot">draft:image-template · saved 09:18:42 · 0 bytes transmitted</div>
+      </aside>
+      <section class="tm-main">
+        <div class="tm-monitor"><span class="tm-monitor-label">Exact pixel instrument · scale 200%</span><div class="tm-preview-bezel"><div class="preview-frame" data-preview></div></div></div>
+        <div class="tm-console"><div class="tm-log"><p class="dim">[09:18:40] environment.browser ........ PASS / Chrome</p><p class="dim">[09:18:40] environment.web_serial ..... PASS / available</p><p>[09:18:41] render.canonical ............ PASS / 296×128×1</p><p>[09:18:41] design.text_fit ............. PASS / 3 fields</p><p>[09:18:42] device.connection ........... WAIT / user action</p><p>[09:18:42] ready: design complete; connect badge to continue<span class="cursor"></span></p></div><div class="tm-status"><h3>READINESS MATRIX</h3><div class="status-row"><span class="status-dot good"></span><div><strong>ENVIRONMENT · READY</strong></div></div><div class="status-row"><span class="status-dot good"></span><div><strong>DESIGN · READY</strong></div></div><div class="status-row"><span class="status-dot wait"></span><div><strong>DEVICE · DISCONNECTED</strong></div></div><div class="status-row"><span class="status-dot wait"></span><div><strong>SAFETY · NOT INSPECTED</strong></div></div><button class="primary">Connect badge via Web Serial</button></div></div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const badgeMarkup = `
+      <svg class="badge-svg" viewBox="0 0 296 128" xmlns="http://www.w3.org/2000/svg" aria-label="Exact monochrome badge preview">
+        <rect width="296" height="128" fill="#fff"/>
+        <rect width="128" height="128" fill="#111"/>
+        <g fill="#fff">
+          <circle cx="64" cy="56" r="39"/>
+          <path d="M25 30L42 8l13 28zM103 30L86 8 73 36z"/>
+        </g>
+        <g fill="#111">
+          <ellipse cx="49" cy="53" rx="6" ry="8"/>
+          <ellipse cx="79" cy="53" rx="6" ry="8"/>
+          <path d="M52 77h24l-12 10z"/>
+          <path d="M34 27l13 6-6 11zM94 27l-13 6 6 11z"/>
+        </g>
+        <g fill="#fff"><rect x="48" y="99" width="32" height="4"/><rect x="55" y="108" width="18" height="3"/></g>
+        <g fill="#111" font-family="Arial, sans-serif">
+          <text x="142" y="46" font-size="25" font-weight="800">MAYA CHEN</text>
+          <text x="142" y="73" font-size="12" font-weight="700">HARDWARE MAKER</text>
+          <text x="142" y="96" font-size="12">OPEN LAB</text>
+          <rect x="145" y="108" width="131" height="2"/>
+          <rect x="145" y="115" width="70" height="2"/>
+        </g>
+      </svg>`;
+    document.querySelectorAll('[data-preview]').forEach((el) => { el.innerHTML = badgeMarkup; });
+    const tabs = [...document.querySelectorAll('.choice-tab')];
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      tabs.forEach((item) => item.setAttribute('aria-selected', 'false'));
+      document.querySelectorAll('.mockup').forEach((panel) => panel.classList.remove('active'));
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    }));
+  </script>
+</body>
+</html>
